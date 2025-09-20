@@ -1,80 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee Manager</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
-            background-color: #f9f9f9;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Manager</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #e0f7fa;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        color: #004d40;
+    }
 
-        h1 {
-            color: #333;
-        }
+    h1 {
+        color: #00695c;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        text-align: center;
+    }
 
+    /* Employee Table */
+    table {
+        border-collapse: collapse;
+        width: 90%;
+        max-width: 700px;
+        margin-bottom: 30px;
+        background: #ffffff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.1);
+    }
+
+    table th, table td {
+        padding: 12px 15px;
+        text-align: center;
+    }
+
+    table th {
+        background-color: #26a69a;
+        color: white;
+        font-size: 1.1rem;
+    }
+
+    table tr:nth-child(even) {
+        background-color: #f1f1f1;
+    }
+
+    /* Buttons */
+    .buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 12px 20px;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #26a69a;
+        color: white;
+        box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+        transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+        background: #00897b;
+    }
+
+    /* Output box */
+    #output {
+        width: 70%;
+        max-width: 700px;
+        background-color: #ffffff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.1);
+        font-size: 1.1rem;
+        line-height: 1.6;
+        text-align: center;
+        color: #004d40;
+        margin-bottom: 20px;
+    }
+
+    #output strong {
+        color: #00796b;
+        font-size: 1.2rem;
+    }
+
+    @media (max-width: 500px) {
         button {
-            margin: 5px;
-            padding: 10px 15px;
-            background-color: #4c93af;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
+            width: 100%;
         }
-
-        button:hover {
-            background-color: #458ea0;
-        }
-
-        #output {
-            margin-top: 20px;
-            background-color: #fff;
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-        }
-    </style>
+    }
+</style>
 </head>
 <body>
-    <h1>Employee Manager</h1>
-    <div class="buttons">
-        <button id="showNamesBtn">Show Names</button>
-        <button id="filterSalaryBtn">Filter Salary</button>
-        <button id="totalSalaryBtn">Total Salary</button>
-    </div>
-    <div id="output"></div>
 
-    <script>
-        const employees = [
-            { name: "Parika Sandhu", age: 19, salary: 50000 },
-            { name: "Ravinder Kaur", age: 17, salary: 45000 },
-            { name: "Manpreet Kaur", age: 17, salary: 100000 },
-            { name: "Gurpreet Kaur", age: 18, salary: 70000 },
-        ];
+<h1>Employee Manager</h1>
 
-        const showNamesBtn = document.getElementById("showNamesBtn");
-        const filterSalaryBtn = document.getElementById("filterSalaryBtn");
-        const totalSalaryBtn = document.getElementById("totalSalaryBtn");
-        const output = document.getElementById("output");
+<!-- Employee Table -->
+<table id="employeeTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Salary</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- JS will populate this -->
+    </tbody>
+</table>
 
-        showNamesBtn.addEventListener("click", () => {
-            const names = employees.map(({ name }) => name);
-            output.innerHTML = `<strong>Employee Names:</strong><br>${names.join("<br>")}`;
-        });
+<!-- Buttons -->
+<div class="buttons">
+    <button id="showNamesBtn">Show Names</button>
+    <button id="filterSalaryBtn">Filter Salary > 40000</button>
+    <button id="totalSalaryBtn">Total Salary</button>
+</div>
 
-        filterSalaryBtn.addEventListener("click", () => {
-            const highSalary = employees.filter(({ salary }) => salary > 40000);
-            const result = highSalary.map(emp => `${emp.name} - ${emp.salary}`);
-            output.innerHTML = `<strong>High Salary Employee:</strong><br>${result.join("<br>")}`;
-        });
+<!-- Output -->
+<div id="output"></div>
 
-        totalSalaryBtn.addEventListener("click", () => {
-            const totalSalary = employees.reduce((acc, { salary }) => acc + salary, 0);
-            output.innerHTML = `<strong>Total Salary:</strong> ${totalSalary}`;
-        });
-    </script>
+<script>
+const employees = [
+    { name: "Parika Sandhu", age: 19, salary: 50000 },
+    { name: "Ravinder Kaur", age: 17, salary: 45000 },
+    { name: "Manpreet Kaur", age: 17, salary: 100000 },
+    { name: "Gurpreet Kaur", age: 18, salary: 70000 },
+];
+
+// Populate Employee Table
+const tableBody = document.querySelector("#employeeTable tbody");
+employees.forEach(emp => {
+    const row = document.createElement("tr");
+    row.innerHTML = `<td>${emp.name}</td><td>${emp.age}</td><td>${emp.salary}</td>`;
+    tableBody.appendChild(row);
+});
+
+// Buttons & Output
+const showNamesBtn = document.getElementById("showNamesBtn");
+const filterSalaryBtn = document.getElementById("filterSalaryBtn");
+const totalSalaryBtn = document.getElementById("totalSalaryBtn");
+const output = document.getElementById("output");
+
+showNamesBtn.addEventListener("click", () => {
+    const names = employees.map(({ name }) => name);
+    output.innerHTML = `<strong>Employee Names:</strong><br>${names.join("<br>")}`;
+});
+
+filterSalaryBtn.addEventListener("click", () => {
+    const highSalary = employees.filter(({ salary }) => salary > 40000);
+    const result = highSalary.map(emp => `${emp.name} - ${emp.salary}`);
+    output.innerHTML = `<strong>High Salary Employee > 40000</strong><br>${result.join("<br>")}`;
+});
+
+totalSalaryBtn.addEventListener("click", () => {
+    const totalSalary = employees.reduce((acc, { salary }) => acc + salary, 0);
+    output.innerHTML = `<strong>Total Salary:</strong> ${totalSalary}`;
+});
+</script>
+
 </body>
 </html>
