@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px 15px;
+            background-color: #4c93af;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #458ea0;
+        }
+
+        #output {
+            margin-top: 20px;
+            background-color: #fff;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Employee Manager</h1>
+    <div class="buttons">
+        <button id="showNamesBtn">Show Names</button>
+        <button id="filterSalaryBtn">Filter Salary</button>
+        <button id="totalSalaryBtn">Total Salary</button>
+    </div>
+    <div id="output"></div>
+
+    <script>
+        const employees = [
+            { name: "Parika Sandhu", age: 19, salary: 50000 },
+            { name: "Ravinder Kaur", age: 17, salary: 45000 },
+            { name: "Manpreet Kaur", age: 17, salary: 100000 },
+            { name: "Gurpreet Kaur", age: 18, salary: 70000 },
+        ];
+
+        const showNamesBtn = document.getElementById("showNamesBtn");
+        const filterSalaryBtn = document.getElementById("filterSalaryBtn");
+        const totalSalaryBtn = document.getElementById("totalSalaryBtn");
+        const output = document.getElementById("output");
+
+        showNamesBtn.addEventListener("click", () => {
+            const names = employees.map(({ name }) => name);
+            output.innerHTML = `<strong>Employee Names:</strong><br>${names.join("<br>")}`;
+        });
+
+        filterSalaryBtn.addEventListener("click", () => {
+            const highSalary = employees.filter(({ salary }) => salary > 40000);
+            const result = highSalary.map(emp => `${emp.name} - ${emp.salary}`);
+            output.innerHTML = `<strong>High Salary Employee:</strong><br>${result.join("<br>")}`;
+        });
+
+        totalSalaryBtn.addEventListener("click", () => {
+            const totalSalary = employees.reduce((acc, { salary }) => acc + salary, 0);
+            output.innerHTML = `<strong>Total Salary:</strong> ${totalSalary}`;
+        });
+    </script>
+</body>
+</html>
